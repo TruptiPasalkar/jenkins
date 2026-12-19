@@ -1,0 +1,121 @@
+Step by Step solution for the practical assignment 
+1. Install Jenkins on Window 
+a. Install Java 
+• Install a Java version supported by the Jenkins. For current 
+Jenkins LTS releases, Java 21 or Java 25 is supported. 
+b. Download Jenkins from https://www.jenkins.io/download/ 
+c. Install the software 
+d. Open Jenkins 
+• Open your browser and enter: http://localhost:8080 
+e. Complete setup 
+• Choose Install suggested plugins, create administrator account, 
+and open the Jenkins dashboard 
+o Instance Configuration. 
+a. Keep the Jenkins URL as it is http://localhost:8080/ 
+This is correct because you are running Jenkins on the same 
+Windows 11 computer.  
+b. Click Save and Finish 
+Do not click Not now unless you specifically want to skip URL 
+configuration. 
+c. Start using Jenkins 
+If a confirmation screen appears, click Start using Jenkins. 
+2. Create first Jenkins job 
+a. Create a file called hello.html containing 
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>My First Jenkins Project</title> 
+</head> 
+<body> 
+<h1>Hello, Jenkins!</h1> 
+</body> 
+</html> 
+b. Follow these steps: 
+• Open the Jenkins dashboard. 
+• Click New Item. 
+• Enter the name First-Jenkins-Job. 
+• Select Freestyle project. 
+• Click OK. 
+• Find the Build Steps section. 
+• Click Add build step and select Execute Windows batch 
+command. 
+• Enter the following command: 
+o echo Hello, Jenkins! 
+o echo This is my first automated build. 
+• Click Save. 
+• Click Build Now. 
+• Under Build History, click the build number and select Console Output. 
+o The following message should be printed in the console output 
+Jenkins executes your commands and displays their output. 
+You have successfully created and run your first Jenkins job. 
+3. Connect Jenkins with GitHub 
+a. Create a GitHub repository 
+• Open GitHub. 
+• Create a repository named jenkins-demo. 
+• Add a file named hello.html. 
+• Commit the file to the repository. 
+b. Install the required Jenkins plugins 
+From Jenkins: 
+1. Open Manage Jenkins → Plugins. 
+2. Check that the Git plugin is installed. 
+3. Install the GitHub plugin if you plan to use its webhook 
+trigger. 
+4. Restart Jenkins if prompted. 
+Jenkins uses its Git plugin to retrieve source code from a Git 
+repository. 
+c. Create a job connected to GitHub (Make sure that Git is installed on 
+windows) 
+• Click New Item. 
+• Enter GitHub-Jenkins-Job. 
+• Select Freestyle project and click OK. 
+• Under Source Code Management, select Git. 
+• Paste your GitHub repository URL. 
+• Select the main branch if that is the branch you use. 
+• Under Build Steps, add Execute Windows batch command. 
+• Enter: 
+o dir 
+o echo Jenkins has fetched the GitHub project. 
+• Click Save → Build Now. 
+• Open Console Output and verify that the build runs. 
+4. Configure Jenkins with GitHub to trigger a build on every push 
+a. Configure the Jenkins job 
+• Open GitHub-Jenkins-Job. 
+• Click Configure. 
+• Find Build Triggers. 
+• Select GitHub hook trigger for GITScm polling. 
+• Save the job. 
+b. Configure the GitHub webhook 
+• Open your jenkins-demo repository on GitHub. 
+• Go to Settings → Webhooks. 
+• Click Add webhook. 
+• Enter your Jenkins webhook URL: (to see Jnkins webhook follow the 
+steps) 
+o Goto http://localhost:8080 
+o Click on settings (manage Jenkins) 
+o Click “System” 
+o Find the GitHub section 
+o Look for the help icon (?) near the GitHub configuration. The 
+GitHub plugin documentation says this can display the webhook 
+URL 
+http://your-jenkins-server/github-webhook/ 
+• In the Payload URL field, enter the Jenkins webhook URL. 
+• Set Content type to application/json. 
+• Select Just the push event. 
+• Keep Active checked and click Add webhook. 
+While saving the webhook on Github, “is not supported because it isn't 
+reachable over the public Internet (localhost)” error will be generated as we are 
+saying that Jenkins runs on localhost. It is not available on internet. 
+Instead of using webhook, use polling. 
+Use polling: Jenkins checks GitHub periodically for changes.  
+c. Set up polling 
+• Open Jenkins → GitHub-Jenkins-Job → Configure. 
+• Under Build Triggers, select Poll SCM. 
+• In the Schedule box, enter: 
+H/2 * * * * 
+This checks for repository changes approximately every two minutes. 
+• Click Save. 
+• Edit hello.html on GitHub and commit the change. 
+• Wait a couple of minutes, then check Jenkins → Build History → Console 
+Output for a new build 
+This demonstrates automatic detection of GitHub changes, although polling is 
+not the same as a webhook.
